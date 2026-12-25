@@ -10,9 +10,9 @@ page. It runs over 37 official SEBI and RBI documents (1,606 passages).
 
 **Try it: [sentinel-rag-dev.streamlit.app](https://sentinel-rag-dev.streamlit.app/)**
 
-The demo runs on free tiers. If nobody has used it for a while it is asleep,
-and the first visitor waits a minute or two for it to wake up. After that,
-answers take a few seconds.
+The demo runs on free tiers. If nobody has used it for a while it goes to
+sleep: click **"Yes, get this app back up!"** and give it about a minute. After
+that, answers take a few seconds.
 
 ![The chat UI answering a question about credit card closure](docs/img/ui.png)
 
