@@ -126,11 +126,12 @@ if submitted and question.strip():
         st.markdown(resp.answer)
         if resp.rewritten_query:
             st.caption(f"First search was weak, so the query was rewritten to: `{resp.rewritten_query}`")
+        # Seconds, not milliseconds: "3.9 s" fits a narrow column, "3851 ms" gets cut off.
         m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Total", f"{resp.latency_ms:.0f} ms")
-        m2.metric("Retrieve + rerank", f"{resp.retrieval_ms:.0f} ms")
-        m3.metric("Generate", f"{resp.generation_ms:.0f} ms")
-        m4.metric("Sources cited", f"{len(resp.citations)} of {len(resp.sources)}")
+        m1.metric("Total", f"{resp.latency_ms / 1000:.1f} s")
+        m2.metric("Retrieval", f"{resp.retrieval_ms / 1000:.1f} s")
+        m3.metric("Generation", f"{resp.generation_ms / 1000:.1f} s")
+        m4.metric("Cited", f"{len(resp.citations)} of {len(resp.sources)}")
     with source_col:
         st.subheader("Retrieved passages")
         if not resp.sources:

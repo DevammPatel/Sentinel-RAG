@@ -68,6 +68,8 @@ same CPU and memory limits (see the numbers above).
 
 ## Option B: Streamlit Community Cloud (no card at all)
 
+This is how the live demo runs: <https://sentinel-rag-dev.streamlit.app/>.
+
 `deploy/streamlit/app.py` runs the same pipeline inside a Streamlit app: same
 index, same retrieval, same guardrails, a plainer interface. Community Cloud
 hosts it straight from the GitHub repo, for free.
@@ -108,7 +110,9 @@ Cloud does) and started the app from the repo root. With the Gemini key given
 as a Streamlit secret (not an environment variable), it wrote a correct, cited
 answer in about 2.5 seconds; without a key it quoted passages and refused an
 out-of-scope question. It used about 490 MB of memory.
-**Not tested:** the deployment on Community Cloud itself.
+**Deployed** (21 November 2026) at <https://sentinel-rag-dev.streamlit.app/>
+with Python 3.12 and the Gemini key as a secret. It answered a question with
+a cited, generated answer in a few seconds.
 
 To run it locally:
 
