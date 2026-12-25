@@ -1,10 +1,24 @@
 # Sentinel-RAG
 
+[![CI](https://github.com/DevammPatel/Sentinel-RAG/actions/workflows/ci.yml/badge.svg)](https://github.com/DevammPatel/Sentinel-RAG/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/live%20demo-Streamlit-FF4B4B)](https://sentinel-rag-dev.streamlit.app/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Ask questions about Indian securities and banking regulation and get an answer
 that cites the exact passage it came from, with a link to the regulator's own
 page. It runs over 37 official SEBI and RBI documents (1,606 passages).
 
+**Try it: [sentinel-rag-dev.streamlit.app](https://sentinel-rag-dev.streamlit.app/)**
+
+The demo runs on free tiers. If nobody has used it for a while it is asleep,
+and the first visitor waits a minute or two for it to wake up. After that,
+answers take a few seconds.
+
 ![The chat UI answering a question about credit card closure](docs/img/ui.png)
+
+*Above: the FastAPI service's own UI, which you get when running locally or in
+Docker. The live demo runs the same pipeline behind a simpler Streamlit
+interface.*
 
 It is built the way a production RAG service is built, at a size one person can
 read in an afternoon:
@@ -296,10 +310,15 @@ Everything is an environment variable. `.env.example` lists the common ones and
 
 ## Deployment
 
-See [docs/DEPLOY.md](docs/DEPLOY.md). In short: the image needs 1 vCPU and 1 GB
-of RAM. Google Cloud Run's free allowance covers it (card on file required),
-and `deploy/streamlit/app.py` runs the same pipeline on Streamlit Community
-Cloud with no card. Hugging Face Docker Spaces now need a paid plan.
+The [live demo](https://sentinel-rag-dev.streamlit.app/) runs
+`deploy/streamlit/app.py` on Streamlit Community Cloud, free and with no card,
+using Gemini's free tier for answers. It redeploys automatically when `main`
+changes.
+
+See [docs/DEPLOY.md](docs/DEPLOY.md) for that setup and for running the full
+API elsewhere. In short: the Docker image needs 1 vCPU and 1 GB of RAM, and
+Google Cloud Run's free allowance covers it (card on file required). Hugging
+Face Docker Spaces now need a paid plan.
 
 ## Known limits
 
