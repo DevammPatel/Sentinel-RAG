@@ -4,9 +4,10 @@ The local path uses `fastembed`, which runs BGE models on ONNX Runtime. That
 keeps the service small enough for free CPU hosts: no torch, ~70 MB of model
 weights, and a few hundred MB of RAM.
 
-Queries and passages are embedded differently on purpose: BGE models are trained
-with an instruction prefix on the query side only, and `query_embed` applies it.
-Both paths return L2-normalised vectors, so a dot product is cosine similarity.
+Queries and passages go through the same model with no instruction prefix. BGE
+models support an optional one on the query side, but `fastembed` does not add it
+for this model: `query_embed` and `passage_embed` give the same vector for the
+same text. Both return L2-normalised vectors, so a dot product is cosine similarity.
 """
 from __future__ import annotations
 
